@@ -1,0 +1,183 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Manuel Rust — Typographie éditoriale épurée
+   Papier chaud (#FAF9F5) · Beige pierre (#F2F0E8) · Encre (#1C1B18) · Rouille (#B7410E)
+   Zéro dégradé, zéro ombre portée, zéro flou, zéro emoji.
+   ========================================================================== */
+
+:root {
+  --bg-paper: #FAF9F5;
+  --bg-stone: #F2F0E8;
+  --bg-code-inline: #EFECE3;
+  --bg-hover: #EAE7DC;
+
+  --ink: #1C1B18;
+  --ink-muted: #5C5952;
+  --ink-faint: #8C887F;
+
+  --rule: #DFDDD4;
+  --rule-strong: #C9C6BA;
+
+  --rust: #B7410E;
+  --rust-hover: #99350A;
+
+  --ok: #296B45;
+  --err: #A62E26;
+  --warn: #875D14;
+
+  --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", "JetBrains Mono", Consolas, monospace;
+}
+
+[data-theme="dark"] {
+  --bg-paper: #181816;
+  --bg-stone: #20201D;
+  --bg-code-inline: #262521;
+  --bg-hover: #282824;
+
+  --ink: #E5E3DC;
+  --ink-muted: #A19E95;
+  --ink-faint: #706E66;
+
+  --rule: #2D2C27;
+  --rule-strong: #3E3D36;
+
+  --rust: #CF6438;
+  --rust-hover: #DC744A;
+
+  --ok: #6CB387;
+  --err: #D97770;
+  --warn: #CCA056;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 1.5px solid var(--rust);
+  outline-offset: 2px;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--rule);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--rule-strong);
+}
+
+/* ==========================================================================
+   Prose éditoriale (Source Serif 4) — lecture calme, zéro bordure parasite
+   ========================================================================== */
+
+.editorial-prose {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  line-height: 1.78;
+  color: var(--ink);
+}
+
+.editorial-prose h3 {
+  font-family: var(--font-serif);
+  font-size: 18.5px;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 2rem 0 0.65rem;
+  letter-spacing: -0.01em;
+}
+
+.editorial-prose p {
+  margin: 0 0 1.15rem;
+}
+
+.editorial-prose ul,
+.editorial-prose ol {
+  margin: 0 0 1.25rem;
+  padding-left: 1.3rem;
+}
+
+.editorial-prose li {
+  margin-bottom: 0.45rem;
+}
+
+.editorial-prose strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* Code en ligne sans bordure pour préserver le rythme de lecture */
+.editorial-prose code,
+.editorial-exercise code,
+.editorial-hint code {
+  font-family: var(--font-mono);
+  font-size: 0.83em;
+  background-color: var(--bg-code-inline);
+  padding: 0.1em 0.35em;
+  border-radius: 2px;
+  color: var(--ink);
+}
+
+.editorial-prose pre {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.65;
+  background-color: var(--bg-stone);
+  border-left: 2px solid var(--rule-strong);
+  padding: 1rem 1.2rem;
+  margin: 1.25rem 0 1.5rem;
+  overflow-x: auto;
+}
+
+.editorial-prose pre code {
+  background: none;
+  padding: 0;
+  font-size: inherit;
+}
+
+.editorial-prose blockquote {
+  margin: 1.4rem 0;
+  padding: 0.15rem 0 0.15rem 1.1rem;
+  border-left: 2px solid var(--rust);
+  color: var(--ink-muted);
+  font-size: 15.5px;
+  line-height: 1.7;
+}
+
+/* CodeMirror 6 — typographie pure */
+.cm-editor {
+  height: 100% !important;
+  font-family: var(--font-mono) !important;
+  font-size: 13.5px;
+}
+
+.cm-editor.cm-focused {
+  outline: none !important;
+}
+
+.cm-scroller {
+  font-family: var(--font-mono) !important;
+  line-height: 1.68 !important;
+}

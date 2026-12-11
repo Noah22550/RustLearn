@@ -1,0 +1,38 @@
+# Dépendances Node.js
+node_modules/
+
+# Builds & caches Vite / TypeScript
+dist/
+dist-ssr/
+*.tsbuildinfo
+.vite/
+
+# Journaux
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environnement local
+.env
+.env.*
+!.env.example
+
+# Rust / Cargo (si projet exporté ou testé localement)
+target/
+
+# Éditeurs & IDE
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Système
+.DS_Store
+Thumbs.db
